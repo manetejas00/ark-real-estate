@@ -25,7 +25,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 }
 
 export function Header() {
-  const { t, href, favorites, compare } = useApp();
+  const { t, href, favorites, compare, theme } = useApp();
   const stored = useHydrated();
   const compared = stored ? compare.length : 0;
   const pathname = usePathname();
@@ -73,7 +73,7 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-line bg-paper safe-t" style={{ height: "var(--header-h)" }}>
         <div className="wrap flex h-full items-center justify-between gap-4">
           <Link href={href("/")} className="flex shrink-0 items-center gap-2" aria-label={`ARK Infra Groups - ${t.nav.home}`}>
-            <Image src="/brand/ark-mark.webp" alt="" width={40} height={40} className="size-9 sm:size-10" unoptimized />
+            <Image src={theme === "dark" ? "/brand/ark-mark-dark.webp" : "/brand/ark-mark-light.webp"} alt="" width={40} height={40} className="size-9 sm:size-10" unoptimized />
             <span className="grid gap-0.5 leading-none" dir="ltr">
               <span className="display text-lg tracking-[0.12em] sm:text-xl">ARK</span>
               <span className="text-[10px] font-medium uppercase tracking-wide text-soft">Infra Groups</span>

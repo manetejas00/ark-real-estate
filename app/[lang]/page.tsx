@@ -91,7 +91,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <FindCoordinates data={data} lang={lang} />
       <HomeAtlas data={data} lang={lang} />
       {!featured.length && <>
-      <CoordinateMarquee data={data} lang={lang} />
       <PlacesWithPOV data={data} lang={lang} />
       <HomesByCharacter data={data} lang={lang} />
       <DifferentPerspective data={data} lang={lang} />
@@ -113,6 +112,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         <Link className="btn mt-5" href={href(lang, "/properties?availability=sold")}>View the sold portfolio</Link>
       </section>
       <NextChapter data={data} lang={lang} />
+      <CoordinateMarquee data={data} lang={lang} />
       </HomeDataProvider>
     </DictScope>
   );

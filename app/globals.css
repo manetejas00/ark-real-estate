@@ -275,3 +275,6 @@ html[data-intro="1"] .preloader.out { animation: pre-out 0.9s cubic-bezier(0.7, 
 @keyframes marquee { to { transform: translateX(-33.3333%); } }
 @media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } .marquee__track { animation: none; } }
 }
+
+/* The homepage ends with the locality marquee; drop the footer's default top gap there. */
+main:has(.marquee) + footer { margin-top: 0; }

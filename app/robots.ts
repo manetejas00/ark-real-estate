@@ -10,8 +10,10 @@ export default function robots(): MetadataRoute.Robots {
     // to see that tag. /api/ stays disallowed for every agent, including AI crawlers.
     rules: [
       { userAgent: "*", ...PUBLIC_CRAWL },
+      // Named explicitly for documentation: search/answer crawlers first, then training crawlers.
+      // Google-Extended and Applebot-Extended govern AI training, not Search/Siri visibility.
       {
-        userAgent: ["Googlebot", "Bingbot", "GPTBot", "ChatGPT-User", "OAI-SearchBot", "Google-Extended", "PerplexityBot", "ClaudeBot", "Applebot-Extended"],
+        userAgent: ["Googlebot", "Bingbot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "Applebot", "GPTBot", "Google-Extended", "ClaudeBot", "Applebot-Extended"],
         ...PUBLIC_CRAWL,
       },
     ],

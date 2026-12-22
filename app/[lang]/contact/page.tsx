@@ -37,33 +37,37 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </section>
 
         <aside className="grid content-start gap-10 lg:col-span-4 lg:col-start-9">
-          <section>
-            <p className="annot mb-3 !text-copper">{p.officeTitle}</p>
-            <address className="grid gap-4 border-t border-line pt-4 not-italic">
-              <p className="display h-sm">{p.officeName}</p>
-              <p className="text-soft">{p.address}</p>
-              {p.phone && <p className="grid gap-1 text-sm">
-                <span className="annot">{p.phoneLabel}</span>
-                <a className="num hover:underline" dir="ltr" href={`tel:${p.phone.replace(/\s/g, "")}`}>{p.phone}</a>
-              </p>}
-              {p.email && <p className="grid gap-1 text-sm">
-                <span className="annot">{p.emailLabel}</span>
-                <a className="hover:underline" dir="ltr" href={`mailto:${p.email}`}>{p.email}</a>
-              </p>}
-            </address>
-            <p className="mt-4 text-xs text-mute">{p.notice}</p>
-          </section>
-          <section>
-            <p className="annot mb-3 !text-copper">{p.hoursTitle}</p>
-            <dl className="border-t border-line">
-              {p.hours.map((h) => (
-                <div key={h.d} className="flex items-baseline justify-between gap-4 border-b border-linesoft py-3 text-sm">
-                  <dt className="text-soft">{h.d}</dt>
-                  <dd className="num">{h.h}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+          {(p.officeName || p.address || p.phone || p.email) && (
+            <section>
+              <p className="annot mb-3 !text-copper">{p.officeTitle}</p>
+              <address className="grid gap-4 border-t border-line pt-4 not-italic">
+                {p.officeName && <p className="display h-sm">{p.officeName}</p>}
+                {p.address && <p className="text-soft">{p.address}</p>}
+                {p.phone && <p className="grid gap-1 text-sm">
+                  <span className="annot">{p.phoneLabel}</span>
+                  <a className="num hover:underline" dir="ltr" href={`tel:${p.phone.replace(/\s/g, "")}`}>{p.phone}</a>
+                </p>}
+                {p.email && <p className="grid gap-1 text-sm">
+                  <span className="annot">{p.emailLabel}</span>
+                  <a className="hover:underline" dir="ltr" href={`mailto:${p.email}`}>{p.email}</a>
+                </p>}
+              </address>
+              <p className="mt-4 text-xs text-mute">{p.notice}</p>
+            </section>
+          )}
+          {p.hours.length > 0 && (
+            <section>
+              <p className="annot mb-3 !text-copper">{p.hoursTitle}</p>
+              <dl className="border-t border-line">
+                {p.hours.map((h) => (
+                  <div key={h.d} className="flex items-baseline justify-between gap-4 border-b border-linesoft py-3 text-sm">
+                    <dt className="text-soft">{h.d}</dt>
+                    <dd className="num">{h.h}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
         </aside>
 
         <section className="lg:col-span-12" aria-labelledby="contact-faq">

@@ -107,7 +107,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <section className="wrap section" aria-labelledby="what-is-ark">
         <h2 id="what-is-ark" className="display h-sm">What is ARK?</h2>
         <p className="mt-4 max-w-[62ch] leading-relaxed text-soft">
-          Explore flats, land and commercial buildings across the Mumbai region.
+          {getDictionary(lang).home.meta.definition}
         </p>
         <Link className="btn mt-5" href={href(lang, "/properties?availability=sold")}>View the sold portfolio</Link>
       </section>

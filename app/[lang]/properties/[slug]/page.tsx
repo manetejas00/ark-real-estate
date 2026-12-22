@@ -46,7 +46,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/properties
   if (!p) return { title: t.property.notFoundTitle };
   const title = p.unconfirmed ? `${p.purpose === "sell" ? "Sell at " : ""}${tr(p.title, lang)} · ${tr(p.location, lang)}` : tr(p.title, lang);
   const summary = tr(p.summary, lang) || t.property.metaFallback;
-  const description = p.isDemo ? "Sample property. " + summary : summary;
+  // Developers' names may be real while sizes, prices and availability are samples: say so in both fields.
+  const description = p.isDemo ? "Sample property. " + summary : p.unconfirmed ? "Sample listing. " + summary : summary;
   const cover = p.images[0];
   return pageMetadata({
     lang,

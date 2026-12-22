@@ -2,6 +2,8 @@ export const home = {
   meta: {
     title: "ARK | Flats, land and commercial property in Mumbai",
     description: "Explore the ARK property catalogue, including a sample MAN Opus flat, commercial buildings and a sample sold portfolio.",
+    // One canonical definition reused by the home answer block and Organization schema.
+    definition: "ARK is a Mumbai-focused property platform for exploring flats, land and commercial buildings, comparing localities on a map and planning site visits across Mira Road, Bhayandar, Borivali and Kandivali. Listings, prices and images are sample content.",
   },
   hero: {
     balconies: "Residential towers",

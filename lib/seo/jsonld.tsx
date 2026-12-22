@@ -26,9 +26,10 @@ export function siteJsonLd(lang: Locale): Json[] {
       "@id": orgId,
       name: t.common.brand,
       url: abs(href(lang, "/")),
-      description: t.home.meta.description,
+      description: t.home.meta.definition,
       disambiguatingDescription: LABEL_NOTE,
-      image: abs("/opengraph-image"),
+      image: abs("/brand/ark-logo-light.webp"),
+      logo: { "@type": "ImageObject", url: abs("/brand/ark-logo-light.webp") },
       areaServed: ["Mira Road", "Bhayandar", "Borivali", "Kandivali"].map((name) => ({ "@type": "Place", name })),
     },
     {
@@ -128,8 +129,16 @@ export function articleJsonLd(article: Article, lang: Locale): Json {
     inLanguage: "en-IN",
     image,
     author: { "@type": "Person", name: tr(article.author, lang) },
-    publisher: { "@id": abs("/#organization") },
-    isPartOf: { "@id": abs("/#website") },
+    // Inline the entities: journal pages do not render the home page's Organization/WebSite nodes,
+    // so an @id-only reference would dangle.
+    publisher: {
+      "@type": "Organization",
+      "@id": abs("/#organization"),
+      name: getDictionary(lang).common.brand,
+      url: abs(href(lang, "/")),
+      logo: { "@type": "ImageObject", url: abs("/brand/ark-logo-light.webp") },
+    },
+    isPartOf: { "@type": "WebSite", "@id": abs("/#website"), name: getDictionary(lang).common.brand, url: abs(href(lang, "/")) },
     disambiguatingDescription: "Sample editorial content from ARK. It is not professional advice.",
   };
 }

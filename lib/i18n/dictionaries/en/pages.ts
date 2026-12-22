@@ -64,12 +64,12 @@ export const pages = {
   },
 
   faq: {
-    meta: { title: "FAQ", description: "Answers about buying, renting, viewings, mortgage estimates and how the demo data works." },
+    meta: { title: "FAQ", description: "Frequently asked questions about buying, renting, viewings and the demo data." },
     eyebrow: "Frequently asked",
     title: "Questions, answered plainly.",
     intro: "Ten short answers. Because ARK is a demo, some answers explain what is simulated.",
     items: [
-      { q: "Are these listings real?", a: "The current catalogue contains sample properties and prices for Mumbai. AI-generated and stock images illustrate the types of homes you can explore." },
+      { q: "Are these listings real?", a: "Partly. Project and developer names come from public developer sources, but unit sizes, prices, availability and images on ARK are samples. Treat every figure as illustrative and confirm it with the developer." },
       { q: "How do I search for a property to buy?", a: "Use the Buy page or the map explorer. Filters for price, type, bedrooms, style and amenities update the results and the address bar, so you can share any search." },
       { q: "How do I search for a rental?", a: "Open the Rent page. Rental prices are shown per month or per year, as the listing states. Use the same filters as for sale listings." },
       { q: "Can I book a viewing?", a: "Each property page has a viewing form with in-person and video options. In this demo the request is simulated and nobody receives it." },
@@ -77,7 +77,7 @@ export const pages = {
       { q: "What do the neighbourhood scores mean?", a: "Walkability, greenery, nightlife and quiet are sample indicators on a 0 to 10 scale, written for the demo. They are not verified local facts." },
       { q: "Do the map pins show exact addresses?", a: "Pins for sample listings and records without exact coordinates show approximate locations around their Mumbai localities." },
       { q: "What does the Verified badge mean?", a: "It is shown only when a listing is explicitly marked verified in the data. Demo listings are never marked verified." },
-      { q: "Is my data stored when I fill a form?", a: "Forms validate your input and then simulate a submission. No message is delivered to a real person. Saved homes and searches stay in your own browser." },
+      { q: "Is my data stored when I fill a form?", a: "In this demo, forms validate your input and simulate a submission; no message is delivered to a real person. If ARK's contact webhook or backend is configured, your details would be sent to ARK so it can reply. Saved homes and searches stay in your own browser." },
       { q: "Can this be connected to a real backend?", a: "Yes. The site reads through a typed data layer that can point at a real API, along with a real map provider, when those are configured." },
     ],
     stillTitle: "Still wondering?",

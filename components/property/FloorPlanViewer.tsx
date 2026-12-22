@@ -64,7 +64,15 @@ function doorGeom(r: Room, edge: "top" | "bottom") {
  * the full name is always in the side list, the tooltip and the aria-label.
  * Dimensions are shown only when `room.areaM2` exists.
  */
-export function FloorPlanViewer({ plan, propertyTitle, className = "", onShowGallery }: { plan: FloorPlan; propertyTitle?: string; className?: string; onShowGallery?: () => void }) {
+type FloorPlanViewerProps = { plan: FloorPlan; propertyTitle?: string; className?: string; onShowGallery?: () => void };
+
+/** Guards malformed plans: the interactive viewer below assumes at least one floor. */
+export function FloorPlanViewer(props: FloorPlanViewerProps) {
+  if (!props.plan.floors.length) return <p className="annot px-1 py-4">No floor plan available.</p>;
+  return <FloorPlanViewerContent {...props} />;
+}
+
+function FloorPlanViewerContent({ plan, propertyTitle, className = "", onShowGallery }: FloorPlanViewerProps) {
   const { t, lang } = useApp();
   const p = t.property.plan;
   const f = useFormat();
@@ -79,7 +87,8 @@ export function FloorPlanViewer({ plan, propertyTitle, className = "", onShowGal
   const [drawn, setDrawn] = useState(false);
   const [box, setBox] = useState({ w: 640, h: 480 });
 
-  const floor = plan.floors[Math.min(floorIdx, plan.floors.length - 1)];
+  // Non-empty is guaranteed by the FloorPlanViewer wrapper.
+  const floor = plan.floors[Math.min(floorIdx, plan.floors.length - 1)]!;
   const [vw, vh] = floor.viewBox;
   const W = vw + PAD * 2;
   const H = vh + PAD * 2;
@@ -224,16 +233,25 @@ export function FloorPlanViewer({ plan, propertyTitle, className = "", onShowGal
                 role="tab"
                 id={`${uid}-tab-${i}`}
                 aria-selected={i === floorIdx}
+                aria-controls={`${uid}-panel`}
+                tabIndex={i === floorIdx ? 0 : -1}
                 className="chip min-h-[44px]"
                 data-active={i === floorIdx}
                 onClick={() => changeFloor(i)}
+                onKeyDown={(e) => {
+                  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+                  e.preventDefault();
+                  const next = e.key === "Home" ? 0 : e.key === "End" ? plan.floors.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + plan.floors.length) % plan.floors.length;
+                  changeFloor(next);
+                  document.getElementById(`${uid}-tab-${next}`)?.focus();
+                }}
               >{tr(fl.label, lang)}</button>
             ))}
           </div>
         )}
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
+      <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${floorIdx}`} className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
         <div className="relative min-w-0">
           <div
             ref={frameRef}
@@ -257,7 +275,7 @@ export function FloorPlanViewer({ plan, propertyTitle, className = "", onShowGal
               <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
                 <g transform={`translate(${PAD} ${PAD})`}>
                   {asset ? (
-                    <image href={asset} x={0} y={0} width={vw} height={vh} preserveAspectRatio="xMidYMid meet" aria-label={p.suppliedImage} />
+                    <image href={asset} x={0} y={0} width={vw} height={vh} preserveAspectRatio="xMidYMid meet" role="img" aria-label={p.suppliedImage} />
                   ) : (
                     <g key={floor.id}>
                       {/* 1. room fills + hit areas */}

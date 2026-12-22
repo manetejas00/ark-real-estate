@@ -227,7 +227,7 @@ export function PropertyGallery() {
         )}
         {active === "video" && p.videoUrl && (
           isFile(p.videoUrl) ? (
-            <video controls preload="metadata" className="aspect-video w-full bg-ink" src={p.videoUrl} />
+            <video controls preload="metadata" className="aspect-video w-full bg-ink" aria-label={title} src={p.videoUrl} />
           ) : (
             <a className="btn" href={p.videoUrl} target="_blank" rel="noopener noreferrer"><ExternalLink size={16} />{g.openVideo}</a>
           )

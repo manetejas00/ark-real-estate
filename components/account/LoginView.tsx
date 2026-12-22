@@ -55,8 +55,7 @@ export function LoginView() {
 
   const busy = status === "sending";
   const tabBtn = (m: "login" | "register", label: string) => (
-    <button type="button" role="tab" aria-selected={mode === m} tabIndex={mode === m ? 0 : -1} onClick={() => switchMode(m)}
-      onKeyDown={(e) => { if (e.key.startsWith("Arrow")) { e.preventDefault(); switchMode(m === "login" ? "register" : "login"); } }}
+    <button type="button" aria-pressed={mode === m} onClick={() => switchMode(m)}
       className={`min-h-11 flex-1 border-b-2 px-4 text-sm font-semibold transition-colors ${mode === m ? "border-forest text-ink" : "border-transparent text-mute hover:text-ink"}`}>
       {label}
     </button>
@@ -90,7 +89,7 @@ export function LoginView() {
             </form>
           ) : (
             <div className="border border-line bg-surface">
-              <div role="tablist" aria-label={a.tablist} className="flex border-b border-line">
+              <div role="group" aria-label={a.tablist} className="flex border-b border-line">
                 {tabBtn("login", a.tabLogin)}
                 {tabBtn("register", a.tabRegister)}
               </div>

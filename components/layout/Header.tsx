@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useHydrated } from "@/lib/hooks";
 import { Heart, Menu, Moon, Scale, Search, Sun, X } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
@@ -31,13 +31,36 @@ export function Header() {
   const pathname = usePathname();
   const path = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
   const [open, setOpen] = useState(false);
+  const panel = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const panelEl = panel.current;
+    const focusable = () => Array.from(panelEl?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? []);
+    focusable()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); return; }
+      if (e.key !== "Tab") return;
+      const items = focusable();
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    // The overlay is modal: make everything behind it inert while it is open.
+    const behind = [document.querySelector("header"), document.querySelector("main"), document.querySelector("footer")].filter((el): el is HTMLElement => !!el);
+    behind.forEach((el) => el.setAttribute("inert", ""));
     document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      behind.forEach((el) => el.removeAttribute("inert"));
+      document.body.style.overflow = "";
+      (previous ?? trigger.current)?.focus?.();
+    };
   }, [open]);
 
   const primary = [
@@ -97,13 +120,13 @@ export function Header() {
             </Link>
 
             <ThemeToggle />
-            <button type="button" className="icon-btn lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={t.common.menu} onClick={() => setOpen(true)}><Menu size={18} /></button>
+            <button ref={trigger} type="button" className="icon-btn lg:hidden" aria-expanded={open} aria-controls="mobile-nav" aria-label={t.common.menu} onClick={() => setOpen(true)}><Menu size={18} /></button>
           </div>
         </div>
       </header>
 
       {/* mobile / full menu */}
-      <div id="mobile-nav" hidden={!open} className="fixed inset-0 z-[100] overflow-auto bg-paper safe-t safe-b" role="dialog" aria-modal="true" aria-label={t.common.menu}>
+      <div ref={panel} id="mobile-nav" hidden={!open} className="fixed inset-0 z-[100] overflow-auto bg-paper safe-t safe-b" role="dialog" aria-modal="true" aria-label={t.common.menu}>
         <div className="wrap flex h-16 items-center justify-between">
           <span className="annot">{t.footer.indexTitle}</span>
           <div className="flex gap-1.5"><button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label={t.common.close}><X size={18} /></button></div>

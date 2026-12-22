@@ -4,7 +4,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { CheckCircle2, AlertTriangle } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { postInquiry, postValuationRequest, postViewingRequest, type SubmitOutcome } from "@/lib/api/client";
-import { validateInquiry, validateValuation, validateViewing, type ErrorKey } from "@/lib/api/validation";
+import { LIMITS, validateInquiry, validateValuation, validateViewing, type ErrorKey } from "@/lib/api/validation";
 import { PROPERTY_TYPES, type InquiryKind, type PropertyType, type Purpose } from "@/lib/api/types";
 import { SQ_FT_PER_SQ_M } from "@/lib/i18n/format";
 import { tr, type L } from "@/lib/i18n/config";
@@ -17,11 +17,13 @@ export function Field({ label, error, hint, children, id }: { label: string; err
   const auto = useId();
   const fid = id ?? auto;
   const errId = `${fid}-err`;
+  const hintId = `${fid}-hint`;
+  const describedBy = [hint ? hintId : null, error ? errId : null].filter(Boolean).join(" ") || undefined;
   return (
     <div>
       <label className="label" htmlFor={fid}>{label}</label>
-      {children({ id: fid, "aria-invalid": !!error, "aria-describedby": error ? errId : undefined })}
-      {hint && !error && <p className="annot mt-1.5">{hint}</p>}
+      {children({ id: fid, "aria-invalid": !!error, "aria-describedby": describedBy })}
+      {hint && <p id={hintId} className="annot mt-1.5">{hint}</p>}
       {error && <p id={errId} role="alert" className="err">{t.forms.errors[error]}</p>}
     </div>
   );
@@ -30,13 +32,14 @@ export function Field({ label, error, hint, children, id }: { label: string; err
 function Consent({ checked, onChange, error }: { checked: boolean; onChange: (v: boolean) => void; error?: ErrorKey }) {
   const { t } = useApp();
   const id = useId();
+  const errId = `${id}-err`;
   return (
     <div>
       <label htmlFor={id} className="flex cursor-pointer items-start gap-3 text-sm">
-        <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-invalid={!!error} className="mt-1 h-5 w-5 shrink-0 accent-[var(--forest)]" />
+        <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} aria-invalid={!!error} aria-describedby={error ? errId : undefined} className="mt-1 h-5 w-5 shrink-0 accent-[var(--forest)]" />
         <span>{t.forms.consent}</span>
       </label>
-      {error && <p role="alert" className="err">{t.forms.errors[error]}</p>}
+      {error && <p id={errId} role="alert" className="err">{t.forms.errors[error]}</p>}
     </div>
   );
 }
@@ -99,11 +102,11 @@ export function InquiryForm({ kind, propertyId, agentId, defaultMessage = "", su
     <form onSubmit={onSubmit} noValidate className={`grid gap-4 ${className}`} aria-busy={s.status === "sending"}>
       {s.status === "fail" && <Outcome status="fail" onReset={s.reset} />}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t.forms.name} error={s.errors.name}>{(a) => <input {...a} className="field" autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} />}</Field>
-        <Field label={t.forms.email} error={s.errors.email}>{(a) => <input {...a} type="email" className="field" autoComplete="email" inputMode="email" value={v.email} onChange={(e) => set("email", e.target.value)} />}</Field>
+        <Field label={t.forms.name} error={s.errors.name}>{(a) => <input {...a} className="field" autoComplete="name" maxLength={LIMITS.name} value={v.name} onChange={(e) => set("name", e.target.value)} />}</Field>
+        <Field label={t.forms.email} error={s.errors.email}>{(a) => <input {...a} type="email" className="field" autoComplete="email" maxLength={LIMITS.email} inputMode="email" value={v.email} onChange={(e) => set("email", e.target.value)} />}</Field>
       </div>
-      <Field label={t.forms.phone} error={s.errors.phone}>{(a) => <input {...a} type="tel" className="field" autoComplete="tel" inputMode="tel" value={v.phone} onChange={(e) => set("phone", e.target.value)} />}</Field>
-      <Field label={t.forms.message} error={s.errors.message}>{(a) => <textarea {...a} className="field" placeholder={t.forms.messagePlaceholder} value={v.message} onChange={(e) => set("message", e.target.value)} />}</Field>
+      <Field label={t.forms.phone} error={s.errors.phone}>{(a) => <input {...a} type="tel" className="field" autoComplete="tel" maxLength={LIMITS.phone} inputMode="tel" value={v.phone} onChange={(e) => set("phone", e.target.value)} />}</Field>
+      <Field label={t.forms.message} error={s.errors.message}>{(a) => <textarea {...a} className="field" maxLength={LIMITS.message} placeholder={t.forms.messagePlaceholder} value={v.message} onChange={(e) => set("message", e.target.value)} />}</Field>
       <Consent checked={v.consent} onChange={(c) => set("consent", c)} error={s.errors.consent} />
       <DemoNote />
       <button className="btn btn-primary justify-self-start" disabled={s.status === "sending"}>{s.status === "sending" ? t.forms.sending : (submitLabel ?? t.forms.submit)}</button>
@@ -117,7 +120,8 @@ export function ViewingForm({ propertyId, className = "" }: { propertyId: string
   const s = useSubmit();
   const [v, setV] = useState({ name: "", email: "", phone: "", date: "", time: "morning" as "morning" | "afternoon" | "evening", mode: "in-person" as "in-person" | "video", message: "", consent: false });
   const set = <K extends keyof typeof v>(k: K, val: (typeof v)[K]) => setV((p) => ({ ...p, [k]: val }));
-  const today = new Date().toISOString().slice(0, 10);
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -129,10 +133,10 @@ export function ViewingForm({ propertyId, className = "" }: { propertyId: string
     <form onSubmit={onSubmit} noValidate className={`grid gap-4 ${className}`} aria-busy={s.status === "sending"}>
       {s.status === "fail" && <Outcome status="fail" onReset={s.reset} />}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t.forms.name} error={s.errors.name}>{(a) => <input {...a} className="field" autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} />}</Field>
-        <Field label={t.forms.email} error={s.errors.email}>{(a) => <input {...a} type="email" className="field" autoComplete="email" value={v.email} onChange={(e) => set("email", e.target.value)} />}</Field>
+        <Field label={t.forms.name} error={s.errors.name}>{(a) => <input {...a} className="field" autoComplete="name" maxLength={LIMITS.name} value={v.name} onChange={(e) => set("name", e.target.value)} />}</Field>
+        <Field label={t.forms.email} error={s.errors.email}>{(a) => <input {...a} type="email" className="field" autoComplete="email" maxLength={LIMITS.email} value={v.email} onChange={(e) => set("email", e.target.value)} />}</Field>
       </div>
-      <Field label={t.forms.phone} error={s.errors.phone}>{(a) => <input {...a} type="tel" className="field" autoComplete="tel" value={v.phone} onChange={(e) => set("phone", e.target.value)} />}</Field>
+      <Field label={t.forms.phone} error={s.errors.phone}>{(a) => <input {...a} type="tel" className="field" autoComplete="tel" maxLength={LIMITS.phone} value={v.phone} onChange={(e) => set("phone", e.target.value)} />}</Field>
       <div className="grid gap-4 sm:grid-cols-3">
         <Field label={t.forms.date} error={s.errors.date}>{(a) => <input {...a} type="date" min={today} className="field" value={v.date} onChange={(e) => set("date", e.target.value)} />}</Field>
         <Field label={t.forms.time} error={s.errors.time}>{(a) => (
@@ -146,7 +150,7 @@ export function ViewingForm({ propertyId, className = "" }: { propertyId: string
           </select>)}
         </Field>
       </div>
-      <Field label={t.forms.message}>{(a) => <textarea {...a} className="field" value={v.message} onChange={(e) => set("message", e.target.value)} />}</Field>
+      <Field label={t.forms.message}>{(a) => <textarea {...a} className="field" maxLength={LIMITS.message} value={v.message} onChange={(e) => set("message", e.target.value)} />}</Field>
       <Consent checked={v.consent} onChange={(c) => set("consent", c)} error={s.errors.consent} />
       <DemoNote />
       <button className="btn btn-primary justify-self-start" disabled={s.status === "sending"}>{s.status === "sending" ? t.forms.sending : t.common.scheduleViewing}</button>
@@ -171,10 +175,10 @@ export function ValuationForm({ neighborhoods, className = "" }: { neighborhoods
     <form onSubmit={onSubmit} noValidate className={`grid gap-4 ${className}`} aria-busy={s.status === "sending"}>
       {s.status === "fail" && <Outcome status="fail" onReset={s.reset} />}
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label={t.forms.name} error={s.errors.name}>{(a) => <input {...a} className="field" autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} />}</Field>
-        <Field label={t.forms.email} error={s.errors.email}>{(a) => <input {...a} type="email" className="field" autoComplete="email" value={v.email} onChange={(e) => set("email", e.target.value)} />}</Field>
+        <Field label={t.forms.name} error={s.errors.name}>{(a) => <input {...a} className="field" autoComplete="name" maxLength={LIMITS.name} value={v.name} onChange={(e) => set("name", e.target.value)} />}</Field>
+        <Field label={t.forms.email} error={s.errors.email}>{(a) => <input {...a} type="email" className="field" autoComplete="email" maxLength={LIMITS.email} value={v.email} onChange={(e) => set("email", e.target.value)} />}</Field>
       </div>
-      <Field label={t.forms.phone} error={s.errors.phone}>{(a) => <input {...a} type="tel" className="field" autoComplete="tel" value={v.phone} onChange={(e) => set("phone", e.target.value)} />}</Field>
+      <Field label={t.forms.phone} error={s.errors.phone}>{(a) => <input {...a} type="tel" className="field" autoComplete="tel" maxLength={LIMITS.phone} value={v.phone} onChange={(e) => set("phone", e.target.value)} />}</Field>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t.forms.purposeLabel} error={s.errors.purpose}>{(a) => (
           <select {...a} className="field" value={v.purpose} onChange={(e) => set("purpose", e.target.value as Purpose)}>
@@ -198,7 +202,7 @@ export function ValuationForm({ neighborhoods, className = "" }: { neighborhoods
           <Field label={t.forms.areaLabel} error={s.errors.area}>{(a) => <input {...a} type="number" min={1} inputMode="numeric" className="field" value={v.area} onChange={(e) => set("area", e.target.value)} />}</Field>
         </div>
       </div>
-      <Field label={t.forms.message}>{(a) => <textarea {...a} className="field" value={v.message} onChange={(e) => set("message", e.target.value)} />}</Field>
+      <Field label={t.forms.message}>{(a) => <textarea {...a} className="field" maxLength={LIMITS.message} value={v.message} onChange={(e) => set("message", e.target.value)} />}</Field>
       <Consent checked={v.consent} onChange={(c) => set("consent", c)} error={s.errors.consent} />
       <DemoNote />
       <button className="btn btn-primary justify-self-start" disabled={s.status === "sending"}>{s.status === "sending" ? t.forms.sending : t.forms.submit}</button>

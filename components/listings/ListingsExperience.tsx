@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Bookmark, LayoutGrid, List, Map as MapIcon, SlidersHorizontal, X } from "lucide-react";
 import type { Neighborhood, Paged, Property, PropertyQuery, Purpose, SortKey } from "@/lib/api/types";
 import { fetchProperties } from "@/lib/api/client";
@@ -30,7 +30,6 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
   const pathname = usePathname();
   const sp = useSearchParams();
 
-  const spKey = sp.toString();
   const parsed = parseQuery(sp);
   const query: PropertyQuery = { ...parsed, neighborhood: parsed.neighborhood ?? sp.get("area") ?? undefined, purpose: lockPurpose ?? parsed.purpose };
   const view = ((sp.get("view") as View | null) ?? (variant === "explorer" ? "map" : "grid")) as View;
@@ -72,7 +71,8 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
   };
 
   /* ---------- active-filter chips ---------- */
-  const chips = useMemo(() => {
+  // Computed every render (cheap) so chip removals always read the live query instead of a stale closure.
+  const chips = (() => {
     const c: { id: string; label: string; remove: () => void }[] = [];
     if (query.availability) c.push({ id: "status", label: t.labels.availability[query.availability], remove: () => update({ availability: undefined }) });
     if (query.q) c.push({ id: "q", label: `“${query.q}”`, remove: () => { setResetKey((n) => n + 1); update({ q: undefined }); } });
@@ -92,8 +92,7 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
     if (query.developmentId) c.push({ id: "dev", label: query.developmentId, remove: () => update({ developmentId: undefined }) });
     if (query.featured) c.push({ id: "feat", label: t.common.featured, remove: () => update({ featured: undefined }) });
     return c;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spKey, lang, areas, lockPurpose, sampleCatalogue]);
+  })();
 
   const doSave = () => {
     const params = serializeQuery({ ...query, page: undefined });

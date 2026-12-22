@@ -227,6 +227,7 @@ export const forms = {
     phone: "Enter a valid phone number.",
     consent: "Please confirm to continue.",
     short: "Please enter a little more detail.",
+    long: "Please shorten this value.",
     date: "Enter a valid date.",
     past: "Choose a date today or later.",
     number: "Enter a number greater than zero.",

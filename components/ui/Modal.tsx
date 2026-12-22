@@ -9,6 +9,7 @@ export function Modal({ open, onClose, title, children, className = "", fullscre
   open: boolean; onClose: () => void; title: string; children: ReactNode; className?: string; fullscreen?: boolean; hideHeader?: boolean;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const downOnBackdrop = useRef(false);
   const t = useT();
 
   useEffect(() => {
@@ -30,7 +31,8 @@ export function Modal({ open, onClose, title, children, className = "", fullscre
       ref={ref}
       aria-label={title}
       onClose={onClose}
-      onClick={(e) => { if (e.target === ref.current) onClose(); }}
+      onPointerDown={(e) => { downOnBackdrop.current = e.target === ref.current; }}
+      onClick={(e) => { if (downOnBackdrop.current && e.target === ref.current) onClose(); downOnBackdrop.current = false; }}
       className={`m-auto max-h-[100dvh] max-w-[100vw] bg-paper p-0 text-ink backdrop:bg-[var(--scrim)] backdrop:backdrop-blur-sm ${fullscreen ? "h-[100dvh] w-[100vw]" : "w-[min(92vw,720px)] border border-line shadow-2xl"} ${className}`}
     >
       {open && (

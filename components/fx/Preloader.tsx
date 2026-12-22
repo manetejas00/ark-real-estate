@@ -7,12 +7,13 @@ import { Contour } from "@/components/ui/Contour";
 /**
  * First-visit intro (home page only, once per session). The <html data-intro="1"> flag is set by the
  * inline head script before first paint, so there is no flash of the page behind it. A CSS fallback hides
- * it after ~5s even if scripts fail; reduced-motion users never see it; click / Esc skips.
+ * it after ~5s even if scripts fail; reduced-motion users never see it; click / Esc / Skip dismisses it.
  */
 export function Preloader() {
   const { t } = useApp();
   const root = useRef<HTMLDivElement>(null);
   const count = useRef<HTMLSpanElement>(null);
+  const finishRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     const html = document.documentElement;
@@ -29,6 +30,7 @@ export function Preloader() {
       el.classList.add("out");
       window.setTimeout(() => { delete html.dataset.intro; }, 950);
     };
+    finishRef.current = finish;
     el.classList.add("in-view");
     const tick = (now: number) => {
       const k = Math.min(1, (now - t0) / DUR);
@@ -44,16 +46,16 @@ export function Preloader() {
 
   const word = t.common.brand;
   return (
-    <div ref={root} className="preloader" aria-hidden onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }))}>
+    <div ref={root} className="preloader" onClick={() => finishRef.current()}>
       <Contour seed={7} rings={16} className="absolute inset-0 h-full w-full opacity-70" />
-      <div className="relative grid justify-items-center gap-5 text-center">
+      <div className="relative grid justify-items-center gap-5 text-center" aria-hidden>
         <p className="annot">{t.fx.charting}</p>
         <p className="display flex text-[clamp(3rem,12vw,9rem)] tracking-[0.2em]" dir="ltr" style={{ letterSpacing: undefined }}>
           {word.split("").map((c, i) => <span key={i} className="preloader__ch" style={{ animationDelay: `${i * 90 + 150}ms` }}>{c}</span>)}
         </p>
         <p className="annot num" dir="ltr">ARK · <span ref={count}>000</span>%</p>
       </div>
-      <button type="button" className="btn btn-sm absolute bottom-6 end-6" onClick={(e) => { e.stopPropagation(); window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); }}>{t.fx.skip}</button>
+      <button type="button" className="btn btn-sm absolute bottom-6 end-6" onClick={(e) => { e.stopPropagation(); finishRef.current(); }}>{t.fx.skip}</button>
     </div>
   );
 }

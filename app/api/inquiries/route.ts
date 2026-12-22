@@ -1,28 +1,31 @@
-import { getProperty } from "@/lib/api/properties";
 import { NextResponse } from "next/server";
+import { getProperty } from "@/lib/api/properties";
 import { submitInquiry } from "@/lib/api/inquiries";
 import { validateInquiry } from "@/lib/api/validation";
+import { guardMutation, pick, readJsonBody, upstreamError } from "@/lib/api/http";
+import type { InquiryInput } from "@/lib/api/types";
+
+const FIELDS = ["kind", "propertyId", "agentId", "name", "email", "phone", "message", "consent"] as const;
 
 export async function POST(request: Request) {
-  let body: Record<string, unknown>;
-  try {
-    const payload: unknown = await request.json();
-    if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("Expected an object");
-    body = payload as Record<string, unknown>;
-  } catch {
-    return NextResponse.json({ ok: false, error: "invalid_json" }, { status: 400 });
-  }
-  const fieldErrors = validateInquiry(body as never);
+  const denied = guardMutation(request);
+  if (denied) return denied;
+  const parsed = await readJsonBody(request);
+  if (!parsed.ok) return parsed.response;
+
+  const fieldErrors = validateInquiry(parsed.body as never);
   if (Object.keys(fieldErrors).length) {
     return NextResponse.json({ ok: false, error: "validation", fieldErrors }, { status: 422 });
   }
+  const payload = pick<InquiryInput>(parsed.body, FIELDS);
   try {
-    const listing = typeof body.propertyId === "string" ? await getProperty(body.propertyId) : null;
-    if (listing?.availability === "sold") {
-      return NextResponse.json({ ok: false, error: "property_sold" }, { status: 409 });
+    if (payload.propertyId) {
+      const listing = await getProperty(payload.propertyId);
+      if (!listing) return NextResponse.json({ ok: false, error: "property_not_found" }, { status: 404 });
+      if (listing.availability === "sold") return NextResponse.json({ ok: false, error: "property_sold" }, { status: 409 });
     }
-    return NextResponse.json(await submitInquiry(body as never), { status: 201 });
+    return NextResponse.json(await submitInquiry(payload), { status: 201 });
   } catch {
-    return NextResponse.json({ ok: false, error: "upstream" }, { status: 502 });
+    return upstreamError();
   }
 }

@@ -1,6 +1,10 @@
-import { NextResponse } from "next/server";
 import { listNeighborhoods } from "@/lib/api/locations";
+import { publicJson, upstreamError } from "@/lib/api/http";
 
 export async function GET() {
-  return NextResponse.json(await listNeighborhoods());
+  try {
+    return publicJson(await listNeighborhoods());
+  } catch {
+    return upstreamError();
+  }
 }

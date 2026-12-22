@@ -46,8 +46,12 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
 
   const image = (aspect: string, imgSizes: string, extra = "") => (
     <div className={`relative overflow-hidden bg-paper2 ${aspect} ${extra}`}>
-      <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes={imgSizes} priority={priority} className={coverClass} />
-      {p.unconfirmed && cover.caption && <span className="absolute bottom-2 end-2 z-10 bg-paper/95 px-2 py-1 text-xs text-ink">{tr(cover.caption, lang)}</span>}
+      {cover ? (
+        <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes={imgSizes} priority={priority} className={coverClass} />
+      ) : (
+        <div className="grid h-full place-items-center bg-paper2 p-4"><span className="annot text-center">{title}</span></div>
+      )}
+      {p.unconfirmed && cover?.caption && <span className="absolute bottom-2 end-2 z-10 bg-paper/95 px-2 py-1 text-xs text-ink">{tr(cover.caption, lang)}</span>}
       {/* architectural annotation — decorative, revealed on hover/focus */}
       {!p.unconfirmed && <div className="pointer-events-none absolute inset-0 flex items-start justify-between p-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden>
         <span className="annot bg-paper/85 px-1.5 py-0.5 !text-ink">{`${(p.geo.x / 10).toFixed(1)}, ${(p.geo.y / 10).toFixed(1)}`}</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useApp } from "@/components/providers/AppProvider";
 import { tr } from "@/lib/i18n/config";
 import { AMENITIES, ARCH_STYLES, PROPERTY_TYPES, type Amenity, type ArchStyle, type Completion, type Furnished, type Neighborhood, type PropertyQuery, type PropertyType, type Purpose } from "@/lib/api/types";
@@ -10,6 +10,7 @@ import { fmt } from "@/lib/i18n";
 /** Number input that commits to the URL after a short pause (uncontrolled; remounted via `resetKey` on clear-all). */
 function NumInput({ label, value, onCommit, placeholder, resetKey }: { label: string; value?: number; onCommit: (n: number | undefined) => void; placeholder?: string; resetKey: number }) {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
   const commit = (raw: string) => {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
@@ -61,7 +62,7 @@ export function FilterPanel({ query, onChange, areas, resetKey, hidePurpose = fa
         <input key={`q${resetKey}`} className="field mt-1.5 font-normal normal-case tracking-normal" type="search" placeholder={t.listings.locationPlaceholder} defaultValue={query.q ?? ""} onChange={(e) => { const v = e.target.value; clearTimeout(qTimer.current); qTimer.current = setTimeout(() => onChange({ q: v.trim() || undefined }), 400); }} />
       </label>
       */}
-      <label className="label">Location
+      <label className="label">{t.listings.location}
         <select className="field mt-1.5 font-normal normal-case tracking-normal" value={query.neighborhood ?? ""} onChange={(e) => onChange({ neighborhood: e.target.value || undefined })}>
           <option value="">{t.listings.anyLocation}</option>
           {areas.map((a) => <option key={a.slug} value={a.slug}>{tr(a.name, lang)}</option>)}

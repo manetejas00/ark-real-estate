@@ -168,13 +168,13 @@ img, svg, canvas { max-width: 100%; }
   cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
 }
 .icon-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.icon-btn[aria-pressed="true"] { background: var(--copper); color: #fff; border-color: var(--copper); }
+.icon-btn[aria-pressed="true"] { background: var(--copper); color: var(--on-copper); border-color: var(--copper); }
 .icon-btn-sm { width: 36px; height: 36px; }
 
 .field {
   width: 100%; min-height: 46px; padding: 0.6rem 0.85rem;
   background: var(--surface); color: var(--ink);
-  border: 1px solid var(--line); border-radius: 0;
+  border: 1px solid var(--ink-mute); border-radius: 0; /* ≥3:1 control boundary */
   font: inherit; font-size: 16px; /* prevents iOS zoom */
 }
 .field:focus { outline: 2px solid var(--forest); outline-offset: -1px; border-color: var(--forest); }

@@ -100,7 +100,17 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
   const selX = sel?.x, selY = sel?.y;
   const area = areas.find((a) => a.slug === activeArea);
   const arX = area?.geo.x, arY = area?.geo.y, arR = area?.geo.r;
+  const lastTarget = useRef("");
+  const fitRef = useRef(0);
   useEffect(() => {
+    const target = selX !== undefined && selY !== undefined ? `s:${selX}:${selY}` : arX !== undefined && arY !== undefined && arR ? `a:${arX}:${arY}:${arR}` : "";
+    const firstFit = fitRef.current === 0 && fit > 0;
+    fitRef.current = fit;
+    if (!target) return;
+    // Re-centre only when the selection changes (or the first measurement arrives),
+    // so resizing or opening the bottom sheet does not override the user's pan/zoom.
+    if (target === lastTarget.current && !firstFit) return;
+    lastTarget.current = target;
     if (selX !== undefined && selY !== undefined) {
       const z = Math.min(maxZoom, Math.max(viewRef.current.s / fit || 1, 2.1));
       const shift = bottomInset / 2 / (fit * z);
@@ -283,7 +293,12 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
                 fill={on ? "var(--copper)" : "transparent"} fillOpacity={on ? 0.12 : 0}
                 stroke={on ? "var(--copper)" : "var(--ink-mute)"} strokeWidth={on ? 1.6 : 1} strokeDasharray="4 5" vectorEffect="non-scaling-stroke"
                 className="cursor-pointer transition-[fill-opacity]"
+                role="button"
+                tabIndex={0}
+                aria-label={tr(a.name, lang)}
+                aria-pressed={on}
                 onClick={() => onArea?.(on ? null : a.slug)}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onArea?.(on ? null : a.slug); } }}
               />
               {labelsShown && (
                 <text transform={`translate(${a.geo.x} ${a.geo.y - a.geo.r - 8 * inv}) scale(${inv})`} textAnchor="middle" fill={on ? "var(--copper)" : "var(--ink-soft)"} fontSize="11" fontFamily="var(--f-mono)" letterSpacing={1.6} style={{ pointerEvents: "none", textTransform: "uppercase" }}>

@@ -56,7 +56,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   void home; void home2; void home3; void property; void admin;
   const dict = { ...core, pages: { error: pages.error } } as unknown as Dict;
   return (
-    <html lang="en-IN" suppressHydrationWarning className={`${fraunces.variable} ${manrope.variable} ${mono.variable}`}>
+    <html lang={lang === "en" ? "en-IN" : lang} suppressHydrationWarning className={`${fraunces.variable} ${manrope.variable} ${mono.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

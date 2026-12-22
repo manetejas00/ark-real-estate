@@ -1,12 +1,11 @@
-import { NextResponse } from "next/server";
 import { listProperties } from "@/lib/api/properties";
 import { parseQuery } from "@/lib/search";
+import { publicJson, upstreamError } from "@/lib/api/http";
 
 export async function GET(request: Request) {
-  const q = parseQuery(new URL(request.url).searchParams);
   try {
-    return NextResponse.json(await listProperties(q), { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } });
+    return publicJson(await listProperties(parseQuery(new URL(request.url).searchParams)));
   } catch {
-    return NextResponse.json({ ok: false, error: "upstream" }, { status: 502 });
+    return upstreamError();
   }
 }

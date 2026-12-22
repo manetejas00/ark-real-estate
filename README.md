@@ -242,3 +242,9 @@ See everything on my [GitHub profile](https://github.com/Eslamraafat1) and [port
 - LinkedIn: [linkedin.com/in/eslamraafat-dev](https://www.linkedin.com/in/eslamraafat-dev/)
 - GitHub: [@Eslamraafat1](https://github.com/Eslamraafat1)
 - Email: [eslamraafat736@gmail.com](mailto:eslamraafat736@gmail.com)
+
+## Documentation
+
+- Agent and skill documentation UI: [docs/agent-system/ui/index.html](docs/agent-system/ui/index.html)
+- Maintainer: https://github.com/manetejas00
+

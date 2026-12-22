@@ -26,7 +26,8 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     const rest = pathname.slice(INTERNAL_LOCALE.length);
     url.pathname = rest === "" ? "/" : rest;
-    return NextResponse.redirect(url);
+    // Permanent duplicate of the canonical root path: a 308 consolidates signals.
+    return NextResponse.redirect(url, 308);
   }
 
   const url = request.nextUrl.clone();

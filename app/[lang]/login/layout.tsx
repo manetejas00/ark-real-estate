@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import { DictScope } from "@/components/providers/DictScope";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
+
+/** Private section: every route under it stays out of the index by default. */
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 /** Adds the "admin: d.admin" copy to the client dictionary for this route only (see DictScope). */
 export default async function Layout({ children, params }: LayoutProps<"/[lang]/login">) {

@@ -37,15 +37,11 @@ export function siteJsonLd(lang: Locale): Json[] {
       "@type": "WebSite",
       "@id": abs("/#website"),
       name: t.common.brand,
+      alternateName: "ARK Infra Groups",
       url: abs(href(lang, "/")),
       description: t.home.meta.description,
       inLanguage: "en-IN",
       publisher: { "@id": orgId },
-      potentialAction: {
-        "@type": "SearchAction",
-        target: { "@type": "EntryPoint", urlTemplate: abs(`${href(lang, "/properties")}?q={search_term_string}`) },
-        "query-input": "required name=search_term_string",
-      },
     },
   ];
 }

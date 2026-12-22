@@ -51,7 +51,8 @@ export function pageMetadata(opts: {
   return {
     title: opts.title,
     description: opts.description,
-    alternates: includeCanonical ? { canonical } : undefined,
+    // A noindex page must not also advertise a canonical: Google treats that as a mixed signal.
+    alternates: includeCanonical && index ? { canonical } : undefined,
     robots: index && follow ? undefined : { index, follow },
     ...(index
       ? {

@@ -3,13 +3,14 @@
     "kind": "skill",
     "id": "vercel-react-best-practices",
     "category": "Engineering",
-    "path": ".opencode/skills/vercel-react-best-practices/SKILL.md",
+    "path": "skills/vercel-react-best-practices/SKILL.md",
     "summary": "Performance optimization guidelines for React and Next.js from Vercel Engineering, organized as 70 rules across 8 impact-prioritized categories.",
     "details": [
       "Activates when writing, reviewing or refactoring React/Next.js components, pages, data fetching or bundle work",
       "Covers eliminating waterfalls, bundle size, server-side and client-side data fetching, re-renders, rendering, JavaScript performance and advanced patterns",
       "Each rule file pairs an incorrect and a correct example with explanation and references",
-      "The full compiled guide lives in REFERENCE.md; individual rules under rules/ are read on demand"
+      "The full compiled guide lives in REFERENCE.md; individual rules under rules/ are read on demand",
+      "Original project copy lives in ./skills and is discovered through the skills config entry."
     ],
     "source": "vercel-labs/agent-skills @ 18e8440f8e9eebe072fe1617bf19af957e942a97",
     "gated": false

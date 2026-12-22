@@ -2141,13 +2141,14 @@ window.DOCS_DATA = [
   "kind": "skill",
   "id": "vercel-react-best-practices",
   "category": "Engineering",
-  "path": ".opencode/skills/vercel-react-best-practices/SKILL.md",
+  "path": "skills/vercel-react-best-practices/SKILL.md",
   "summary": "Performance optimization guidelines for React and Next.js from Vercel Engineering, organized as 70 rules across 8 impact-prioritized categories.",
   "details": [
    "Activates when writing, reviewing or refactoring React/Next.js components, pages, data fetching or bundle work",
    "Covers eliminating waterfalls, bundle size, server-side and client-side data fetching, re-renders, rendering, JavaScript performance and advanced patterns",
    "Each rule file pairs an incorrect and a correct example with explanation and references",
-   "The full compiled guide lives in REFERENCE.md; individual rules under rules/ are read on demand"
+   "The full compiled guide lives in REFERENCE.md; individual rules under rules/ are read on demand",
+   "Original project copy lives in ./skills and is discovered through the skills config entry."
   ],
   "source": "vercel-labs/agent-skills @ 18e8440f8e9eebe072fe1617bf19af957e942a97",
   "gated": false
@@ -2205,13 +2206,14 @@ window.DOCS_DATA = [
   "kind": "skill",
   "id": "web-design-guidelines",
   "category": "Quality",
-  "path": ".opencode/skills/web-design-guidelines/SKILL.md",
+  "path": "skills/web-design-guidelines/SKILL.md",
   "summary": "Reviews UI code against Vercel's Web Interface Guidelines and reports terse file:line findings for accessibility, focus, forms, animation and related UX rules.",
   "details": [
    "Activates when asked to review a UI, check accessibility, audit design or UX, or check a site against best practices.",
    "Reads the bundled rules from references/command.md before each review and applies them to the files or pattern the user specifies, asking for files if none are given.",
    "The rules snapshot is pinned to a specific upstream commit with a recorded SHA-256, and is read locally rather than fetched from the network.",
-   "Outputs concise, high-signal findings in the file:line format defined by the bundled guidelines."
+   "Outputs concise, high-signal findings in the file:line format defined by the bundled guidelines.",
+   "Original project copy lives in ./skills and is discovered through the skills config entry."
   ],
   "source": "vercel-labs/agent-skills @ 18e8440f8e9eebe072fe1617bf19af957e942a97",
   "gated": false

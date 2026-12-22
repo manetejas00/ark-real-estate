@@ -45,3 +45,7 @@ blob-report/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python caches (skill runtime)
+__pycache__/
+*.pyc

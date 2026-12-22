@@ -86,13 +86,14 @@
     "kind": "skill",
     "id": "web-design-guidelines",
     "category": "Quality",
-    "path": ".opencode/skills/web-design-guidelines/SKILL.md",
+    "path": "skills/web-design-guidelines/SKILL.md",
     "summary": "Reviews UI code against Vercel's Web Interface Guidelines and reports terse file:line findings for accessibility, focus, forms, animation and related UX rules.",
     "details": [
       "Activates when asked to review a UI, check accessibility, audit design or UX, or check a site against best practices.",
       "Reads the bundled rules from references/command.md before each review and applies them to the files or pattern the user specifies, asking for files if none are given.",
       "The rules snapshot is pinned to a specific upstream commit with a recorded SHA-256, and is read locally rather than fetched from the network.",
-      "Outputs concise, high-signal findings in the file:line format defined by the bundled guidelines."
+      "Outputs concise, high-signal findings in the file:line format defined by the bundled guidelines.",
+      "Original project copy lives in ./skills and is discovered through the skills config entry."
     ],
     "source": "vercel-labs/agent-skills @ 18e8440f8e9eebe072fe1617bf19af957e942a97",
     "gated": false

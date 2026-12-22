@@ -1,8 +1,11 @@
-{
+﻿{
   "$schema": "https://opencode.ai/config.json",
   // Project-level configuration for the multi-agent website development system.
   // Global MCP settings in ~/.config/opencode/opencode.json are preserved.
   "default_agent": "website-cto",
+  // The repository keeps its original project skills in ./skills; make them discoverable.
+  // Relative paths resolve from the current working directory (the repo root).
+  "skills": ["./skills"],
   "experimental": {
     "todo": true,
     "subagent_depth": 2
@@ -22,3 +25,4 @@
     "ignore": ["docs/research/raw/**", "*.log"]
   }
 }
+

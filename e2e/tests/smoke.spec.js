@@ -5,7 +5,7 @@ const pages = [
   ['/en', /ARK/i],
   ['/en/properties', /Properties/i],
   ['/en/rent', /Properties for rent/i],
-  ['/en/properties/skyline-one-penthouse', /Skyline One Penthouse/i],
+  ['/en/properties/man-opus', /MAN Opus/i],
   ['/en/mortgage-calculator', /Mortgage calculator/i],
   ['/en/contact', /Contact/i],
 ];

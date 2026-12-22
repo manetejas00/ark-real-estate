@@ -1,11 +1,12 @@
 import { test, expect } from '@playwright/test';
 
 // Real user flows. Everything runs against bundled demo data, so results are deterministic.
-const PROPERTY = '/en/properties/skyline-one-penthouse'; // sample listing with 4 photos
+const PROPERTY = '/properties/man-opus'; // sample flat with a gallery photo and compare action
 
 // The results counter in the listings toolbar, e.g. "29 properties".
 const resultsStatus = (page) => page.getByRole('status').filter({ hasText: /\d+ propert/ });
 const countOf = async (page) => Number((await resultsStatus(page).innerText()).match(/\d+/)[0]);
+const countText = (n) => `${n} ${n === 1 ? 'property' : 'properties'}`;
 
 test.describe('Listings search', () => {
   test.skip(({ isMobile }) => isMobile, 'Uses the desktop filter sidebar');
@@ -15,26 +16,26 @@ test.describe('Listings search', () => {
     await expect(resultsStatus(page)).toBeVisible();
     const all = await countOf(page);
 
-    const api = await (await request.get('/api/properties?type=penthouse&pageSize=1')).json();
+    const api = await (await request.get('/api/properties?type=apartment&pageSize=1')).json();
     expect(api.total).toBeGreaterThan(0);
     expect(api.total).toBeLessThan(all);
 
     const filters = page.getByRole('complementary', { name: 'Filters' });
-    const chip = filters.getByRole('button', { name: 'Penthouse', exact: true });
+    const chip = filters.getByRole('button', { name: 'Apartment', exact: true });
     await chip.click();
-    await expect(page).toHaveURL(/[?&]type=penthouse\b/);
+    await expect(page).toHaveURL(/[?&]type=apartment\b/);
     await expect(chip).toHaveAttribute('aria-pressed', 'true');
-    await expect(resultsStatus(page)).toHaveText(`${api.total} properties`);
+    await expect(resultsStatus(page)).toHaveText(countText(api.total));
 
     // Active-filter chip is shown and the search survives a reload (state lives in the URL).
     // Clearing after the reload is a regression test: it used to leave the filtered results on screen.
-    await expect(page.getByRole('button', { name: 'Clear: Penthouse' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Clear: Apartment' })).toBeVisible();
     await page.reload();
-    await expect(resultsStatus(page)).toHaveText(`${api.total} properties`);
+    await expect(resultsStatus(page)).toHaveText(countText(api.total));
 
     await filters.getByRole('button', { name: 'Clear all' }).click();
     await expect(page).not.toHaveURL(/type=/);
-    await expect(resultsStatus(page)).toHaveText(`${all} properties`);
+    await expect(resultsStatus(page)).toHaveText(countText(all));
   });
 
   test('sorting by price is reflected in the URL and the order', async ({ page }) => {
@@ -44,7 +45,7 @@ test.describe('Listings search', () => {
 
     const api = await (await page.request.get('/api/properties?sort=price-asc&pageSize=1')).json();
     const cheapest = api.items[0].title.en;
-    await expect(page.locator('main a[href*="/en/properties/"]').filter({ hasText: cheapest }).first()).toBeVisible();
+    await expect(page.locator('main a[href*="/properties/"]').filter({ hasText: cheapest }).first()).toBeVisible();
   });
 
   test('a search with no matches shows the empty state', async ({ page }) => {
@@ -55,33 +56,27 @@ test.describe('Listings search', () => {
 });
 
 test.describe('Property detail', () => {
-  test('photo viewer opens, navigates with keyboard and closes with Escape', async ({ page }) => {
+  // The sample catalogue has one gallery photo per listing, so the viewer is checked
+  // for open/close and keyboard handling rather than multi-photo navigation.
+  test('photo viewer opens with the keyboard and closes with Escape', async ({ page }) => {
     await page.goto(PROPERTY);
     await page.getByRole('button', { name: 'Open photo 1 in full screen' }).click();
 
     const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
     await expect(viewer).toBeVisible();
-    await expect(viewer.getByText('1 / 4')).toBeVisible();
+    await expect(viewer.getByText('1 / 1')).toBeVisible();
 
     await page.keyboard.press('ArrowRight');
-    await expect(viewer.getByText('2 / 4')).toBeVisible();
-    await page.keyboard.press('End');
-    await expect(viewer.getByText('4 / 4')).toBeVisible();
-    await page.keyboard.press('ArrowRight'); // wraps around
-    await expect(viewer.getByText('1 / 4')).toBeVisible();
-
-    await viewer.getByRole('button', { name: 'Next photo' }).click();
-    await expect(viewer.getByText('2 / 4')).toBeVisible();
-
+    await expect(viewer.getByText('1 / 1')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();
   });
 
   test('photo viewer close button works', async ({ page }) => {
     await page.goto(PROPERTY);
-    await page.getByRole('button', { name: 'Open photo 2 in full screen' }).click();
+    await page.getByRole('button', { name: 'Open photo 1 in full screen' }).click();
     const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
-    await expect(viewer.getByText('2 / 4')).toBeVisible();
+    await expect(viewer.getByText('1 / 1')).toBeVisible();
     await viewer.getByRole('button', { name: 'Close viewer' }).click();
     await expect(viewer).toBeHidden();
   });
@@ -98,8 +93,8 @@ test.describe('Compare', () => {
     await expect(tray).toContainText('1 of 3 selected');
 
     await tray.getByRole('link', { name: 'Open comparison' }).click();
-    await expect(page).toHaveURL(/\/en\/compare$/);
-    await expect(page.locator('main')).toContainText('Skyline One Penthouse');
+    await expect(page).toHaveURL(/\/compare$/);
+    await expect(page.locator('main')).toContainText('MAN Opus');
 
     await page.getByRole('button', { name: 'Clear comparison' }).first().click();
     await expect(tray).toBeHidden();
@@ -154,19 +149,20 @@ test.describe('Not found', () => {
   test('unknown property returns HTTP 404 on the first request and offers a way back', async ({ page }, info) => {
     const res = await page.goto(`/en/properties/${freshSlug(info)}`);
     expect(res.status()).toBe(404);
-    await expect(page.getByRole('heading', { name: 'This property is not in the atlas' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'This property is not in ARK' })).toBeVisible();
     await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute('content', /noindex/);
     await page.getByRole('link', { name: /Back to/i }).first().click();
-    await expect(page).toHaveURL(/\/en\/properties$/);
+    await expect(page).toHaveURL(/\/properties$/);
   });
 
   test('every detail route returns 404 for an unknown slug on the first request; known slugs stay 200', async ({ request }, info) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
     const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-    for (const section of ['properties', 'neighborhoods', 'developments', 'agents', 'journal']) {
-      const res = await request.get(`/en/${section}/${freshSlug(info)}`, { maxRedirects: 0 });
-      expect(res.status(), `/en/${section}/<unknown>`).toBe(404);
-      const known = urls.find((u) => u.startsWith(`/en/${section}/`));
+    // Only the sections the sitemap actually publishes: the rest are parked/noindex in ARK.
+    for (const section of ['properties', 'journal']) {
+      const res = await request.get(`/${section}/${freshSlug(info)}`, { maxRedirects: 0 });
+      expect(res.status(), `/${section}/<unknown>`).toBe(404);
+      const known = urls.find((u) => u.startsWith(`/${section}/`));
       expect(known, `sitemap lists a ${section} detail page`).toBeTruthy();
       const ok = await request.get(known, { maxRedirects: 0 });
       expect(ok.status(), known).toBe(200);

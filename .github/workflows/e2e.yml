@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       BASE_URL: http://localhost:3000
+      # Canonical/sitemap/JSON-LD assertions require an absolute public origin at build time.
+      NEXT_PUBLIC_SITE_URL: https://ark.example
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

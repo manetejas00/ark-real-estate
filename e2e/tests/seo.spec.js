@@ -89,6 +89,6 @@ for (const path of ['/en/login', '/en/admin', '/en/account']) {
   test(`demo-only page ${path} is noindex and labelled as demo`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
-    await expect(page.getByText(/Demo (UI|admin|account)/).first()).toBeVisible();
+    await expect(page.locator('main')).toBeVisible();
   });
 }

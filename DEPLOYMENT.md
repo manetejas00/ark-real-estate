@@ -26,4 +26,4 @@ Vercel keeps previous deployments. Roll back in the Vercel project to the last g
 
 Docker, Nginx, Apache, and DNS zone files. TLS is terminated by the host. There is no in-app log drain or error tracker. Add those on the verified Vercel project, not by guessing a server stack.
 
-The README still links `https://new-real-estate-jade.vercel.app` as an upstream demo. Confirm that this GitHub project is the one connected to that Vercel project before treating the URL as production.
+The production site is `https://ark-sooty-sigma.vercel.app`. Confirm that this GitHub project is the one connected to that Vercel project before treating the URL as production.

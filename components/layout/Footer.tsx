@@ -25,7 +25,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div className="grid content-start gap-5">
             <p className="annot !text-copper">{t.common.brand} · {t.footer.indexTitle}</p>
-            <Image src="/brand/9EC380C0-620A-4F64-BD1D-D6A472A8343E.png" alt="ARK Infra Group" width={120} height={133} className="rounded-sm" unoptimized />
+            <Image src="/brand/9EC380C0-620A-4F64-BD1D-D6A472A8343E.png" alt="ARK Infra Group" width={120} height={120} className="rounded-sm" unoptimized />
             <p className="display h-lg">{t.common.tagline}</p>
             {/* parked: footer blurb described the sample-home catalogue.
             <p className="max-w-[42ch] text-sm text-soft">{t.footer.blurb}</p>

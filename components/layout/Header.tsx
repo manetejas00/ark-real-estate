@@ -96,7 +96,7 @@ export function Header() {
       <header className="sticky top-0 z-50 border-b border-line bg-paper safe-t" style={{ height: "var(--header-h)" }}>
         <div className="wrap flex h-full items-center justify-between gap-4">
           <Link href={href("/")} className="flex shrink-0 items-center" aria-label={`ARK Infra Groups - ${t.nav.home}`}>
-            <Image src="/brand/9EC380C0-620A-4F64-BD1D-D6A472A8343E.png" alt="" width={50} height={56} className="h-12 w-auto sm:h-14" unoptimized />
+            <Image src="/brand/9EC380C0-620A-4F64-BD1D-D6A472A8343E.png" alt="" width={50} height={50} className="h-12 w-auto sm:h-14" unoptimized />
           </Link>
 
           <nav aria-label={t.nav.primary} className="hidden items-center gap-6 lg:flex">

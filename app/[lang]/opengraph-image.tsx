@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { brandTokens } from "@/lib/brand-tokens";
 import { getDictionary } from "@/lib/i18n";
 
 // Branded default share image for every page that has no image of its own
@@ -14,9 +15,9 @@ export default function Image() {
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#efeae0", color: "#15130f", position: "relative" }}>
         {lines.map((i) => (
-          <div key={i} style={{ position: "absolute", right: -260 + i * 34, top: -260 + i * 34, width: 760 - i * 68, height: 760 - i * 68, borderRadius: 9999, border: "2px solid rgba(165,90,40,0.28)", display: "flex" }} />
+          <div key={i} style={{ position: "absolute", right: -260 + i * 34, top: -260 + i * 34, width: 760 - i * 68, height: 760 - i * 68, borderRadius: 9999, border: `2px solid ${brandTokens.orange.hex}1A`, display: "flex" }} />
         ))}
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: "#a55a28" }}>HOMES TO BUY AND RENT IN MUMBAI</div>
+        <div style={{ display: "flex", fontSize: 26, letterSpacing: 6, color: brandTokens.orangeInk.hex }}>HOMES TO BUY AND RENT IN MUMBAI</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 104, fontWeight: 700, letterSpacing: 4 }}>{t.common.brand}</div>
           <div style={{ display: "flex", fontSize: 44, marginTop: 12, color: "#4d483f" }}>{t.common.tagline}</div>

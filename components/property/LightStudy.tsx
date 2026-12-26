@@ -114,8 +114,8 @@ export function LightStudy({ property: p, num }: { property: Property; num: stri
                 </g>
               ))}
               <g opacity={sunVis}>
-                <circle cx={sx0} cy={sy} r={17} fill="var(--copper)" opacity={0.2} />
-                <circle cx={sx0} cy={sy} r={8} fill="var(--copper)" />
+                <circle cx={sx0} cy={sy} r={17} fill="var(--brand-orange)" opacity={0.2} />
+                <circle cx={sx0} cy={sy} r={8} fill="var(--brand-orange)" />
               </g>
             </svg>
 

@@ -55,7 +55,7 @@ export default function HeroScene({ progress, active }: { progress: RefObject<Sc
   const colors = useMemo(() => {
     const cs = getComputedStyle(document.documentElement);
     const v = (n: string, fb: string) => cs.getPropertyValue(n).trim() || fb;
-    return { solid: v("--surface", "#f7f4ec"), edge: v("--ink", "#15130f"), grid: v("--ink-mute", "#7a7467"), accent: v("--copper", "#a55a28") };
+    return { solid: v("--surface", "#f7f4ec"), edge: v("--ink", "#15130f"), grid: v("--ink-mute", "#7a7467"), accent: v("--brand-orange", "#fd6200") };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme]);
 

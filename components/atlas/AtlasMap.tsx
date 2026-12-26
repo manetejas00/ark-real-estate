@@ -345,7 +345,7 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
               <path d={`M0 0 L-6 -10 L6 -10Z`} fill={hot ? "var(--copper)" : "var(--ink)"} />
               <rect x={-w / 2} y="-36" width={w} height="26" rx="0" fill={hot ? "var(--copper)" : "var(--ink)"} stroke="var(--paper)" strokeWidth="1.5" />
               {m.kind === "development" && <rect x={-w / 2} y="-36" width="4" height="26" fill="var(--forest-2)" />}
-              <text textAnchor="middle" y="-18" fill={hot ? "#fff" : "var(--paper)"} fontSize="12" fontWeight="700" fontFamily="var(--f-sans)" style={{ pointerEvents: "none" }}>{m.label}</text>
+              <text textAnchor="middle" y="-18" fill={hot ? "var(--on-copper)" : "var(--paper)"} fontSize="12" fontWeight="700" fontFamily="var(--f-sans)" style={{ pointerEvents: "none" }}>{m.label}</text>
               {hot && <circle r="5" fill="var(--copper)" opacity="0.4"><animate attributeName="r" values="4;16;4" dur="2s" repeatCount="indefinite" /></circle>}
             </g>
           );

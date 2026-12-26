@@ -1,22 +1,43 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   ARK — design tokens
-   Light: architectural paper / warm limestone / ink / forest / copper
+   ARK — design tokens (single source of truth for brand colours)
+   Brand primitives extracted from the original ARK Infra Group logo:
+     Navy   #012161  rgb(1, 33, 97)    hsl(220, 98%, 19%)
+     Orange #FD6200  rgb(253, 98, 0)   hsl(23, 100%, 50%)
+   Derived contrast-safe tints preserve the exact logo hue for AA readability.
+   Mirror of lib/brand-tokens.ts (used where CSS variables cannot resolve).
+   Light: architectural paper / warm limestone / ink / navy / orange
    Dark : nighttime exhibition — charcoal, limestone text, lit accents
    ========================================================================== */
 :root {
+  /* Brand primitives — changing these updates the entire site */
+  --brand-navy: #012161;
+  --brand-orange-rgb: 253, 98, 0;
+  --brand-navy-2: #022361;
+  --brand-orange: #fd6200;
+  --brand-orange-ink: #a84100; /* hsl(23,100%,33%) — AA >=4.5:1 on light papers */
+  --brand-on-navy: #f1ede2;
+  --brand-on-orange: #012161;  /* 4.98:1 on #fd6200 */
+  --brand-navy-lift: #77a2f8;  /* hsl(220,90%,72%) — dark-theme light navy */
+  --brand-navy-lift-2: #9ebdfa;
+
+  /* Semantic roles (existing names kept as aliases so components need no edits) */
+  --forest: var(--brand-navy);
+  --forest-2: var(--brand-navy-2);
+  --on-forest: var(--brand-on-navy);
+  --copper: var(--brand-orange-ink);
+  --on-copper: #fff;
+  --accent-fill: var(--brand-orange);
+  --accent-on-fill: var(--brand-on-orange);
+
+  /* Neutral / semantic tokens (preserved) */
   --paper: #efeae0;
   --paper-2: #e6dfd0;
   --surface: #f7f4ec;
   --ink: #15130f;
   --ink-soft: #4d483f;
   --ink-mute: #686153;
-  --forest: #1f3b2d;
-  --forest-2: #2e5441;
-  --on-forest: #f1ede2;
-  --copper: #914a21;
-  --on-copper: #fff;
   --line: rgba(21, 19, 15, 0.2);
   --line-soft: rgba(21, 19, 15, 0.1);
   --shadow: 0 24px 60px -28px rgba(21, 19, 15, 0.45);
@@ -29,17 +50,19 @@
 }
 
 :root[data-theme="dark"] {
+  --forest: var(--brand-navy-lift);
+  --forest-2: var(--brand-navy-lift-2);
+  --on-forest: #0f1a14;
+  --copper: var(--brand-orange); /* exact logo orange passes AA on dark surfaces */
+  --on-copper: #15130f;
+  --accent-fill: var(--brand-orange);
+  --accent-on-fill: #15130f;
   --paper: #121311;
   --paper-2: #1a1c19;
   --surface: #1c1e1a;
   --ink: #ebe6d8;
   --ink-soft: #b9b4a5;
   --ink-mute: #8a8576;
-  --forest: #7fb192;
-  --forest-2: #9cc8ad;
-  --on-forest: #0f1a14;
-  --copper: #e0955d;
-  --on-copper: #15130f;
   --line: rgba(235, 230, 216, 0.2);
   --line-soft: rgba(235, 230, 216, 0.1);
   --shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
@@ -72,6 +95,13 @@
   --color-oncopper: var(--on-copper);
   --color-line: var(--line);
   --color-linesoft: var(--line-soft);
+  --color-brandnavy: var(--brand-navy);
+  --color-brandnavy2: var(--brand-navy-2);
+  --color-brandnavylift: var(--brand-navy-lift);
+  --color-brandorange: var(--brand-orange);
+  --color-brandorangeink: var(--brand-orange-ink);
+  --color-accent: var(--accent-fill);
+  --color-onaccent: var(--accent-on-fill);
   --font-display: var(--f-display);
   --font-sans: var(--f-sans);
   --font-mono: var(--f-mono);
@@ -93,7 +123,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 img, svg, canvas { max-width: 100%; }
-::selection { background: var(--copper); color: var(--paper); }
+::selection { background: var(--accent-fill); color: var(--accent-on-fill); }
 
 :focus-visible {
   outline: 2px solid var(--copper);
@@ -159,7 +189,7 @@ img, svg, canvas { max-width: 100%; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-primary { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
 .btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.btn-copper { background: var(--copper); border-color: var(--copper); color: var(--on-copper); }
+.btn-copper { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-on-fill); }
 .btn-copper:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .btn-sm { min-height: 36px; padding: 0 0.9rem; font-size: 0.7rem; }
 .icon-btn {
@@ -168,7 +198,7 @@ img, svg, canvas { max-width: 100%; }
   cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
 }
 .icon-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.icon-btn[aria-pressed="true"] { background: var(--copper); color: var(--on-copper); border-color: var(--copper); }
+.icon-btn[aria-pressed="true"] { background: var(--accent-fill); color: var(--accent-on-fill); border-color: var(--accent-fill); }
 .icon-btn-sm { width: 36px; height: 36px; }
 
 .field {
@@ -211,7 +241,7 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 }
 .nightfall {
   position: fixed; inset: 0; z-index: 90; pointer-events: none;
-  background: radial-gradient(circle at var(--nx, 90%) var(--ny, 5%), rgba(224,149,93,.35), rgba(8,9,8,.0) 45%);
+  background: radial-gradient(circle at var(--nx, 90%) var(--ny, 5%), rgba(var(--brand-orange-rgb), .30), rgba(8,9,8,.0) 45%);
   opacity: 0; animation: nightfall 1100ms ease forwards;
 }
 @keyframes nightfall { 0% { opacity: 0; } 35% { opacity: 1; } 100% { opacity: 0; } }
@@ -253,7 +283,7 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 @media (min-width: 1280px) { .scroll-ruler { display: block; } }
 .scroll-ruler__track { position: absolute; inset-block: 0; inset-inline-end: 0; width: 10px; background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 12px); border-inline-end: 1px solid var(--line); }
 .scroll-ruler__thumb { position: absolute; inset-inline-end: -1px; width: 0; height: 0; transition: top 0.12s linear; }
-.scroll-ruler__thumb::before { content: ""; position: absolute; inset-inline-end: 0; top: -1px; width: 22px; height: 2px; background: var(--copper); }
+.scroll-ruler__thumb::before { content: ""; position: absolute; inset-inline-end: 0; top: -1px; width: 22px; height: 2px; background: var(--brand-orange); }
 .scroll-ruler__thumb > span { position: absolute; inset-inline-end: 28px; white-space: nowrap; text-align: end; display: none; }
 @media (min-width: 1700px) { .scroll-ruler__thumb > span { display: block; } }
 .scroll-ruler__thumb > span:first-child { top: -16px; }

@@ -2,7 +2,17 @@
   "schema_version": 1,
   "project": "multi-agent-website-organization",
   "created_at": "2026-12-24T17:46:55Z",
-  "updated_at": "2026-12-24T17:46:55Z",
+  "updated_at": "2026-12-26T01:14:37Z",
   "owner": "website-cto",
-  "tasks": []
+  "tasks": [
+    {
+      "id": "ARK-COLOR-01",
+      "title": "Mandatory ARK brand colour update (navy/orange, colour-only)",
+      "status": "completed",
+      "agent": "design-token-architect, colour-contrast-specialist",
+      "owner": "website-cto",
+      "created": "2026-12-26T01:14:37Z",
+      "completed": "2026-12-26T01:14:37Z"
+    }
+  ]
 }

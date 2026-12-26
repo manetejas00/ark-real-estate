@@ -30,7 +30,7 @@ export function Skyline() {
       {LAYERS.map((l, i) => (
         <svg key={l.id} data-depth={i + 1} viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 h-[46svh] min-h-[220px] w-full overflow-visible" aria-hidden>
           <defs>
-            <pattern id={`sk-win-${l.id}`} width="9" height="14" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="var(--copper)" /></pattern>
+            <pattern id={`sk-win-${l.id}`} width="9" height="14" patternUnits="userSpaceOnUse"><rect x="2" y="3" width="3" height="4" fill="var(--brand-orange)" /></pattern>
           </defs>
           {buildings(l.seed, l.min, l.max, l.wmin, l.wmax).map((b, k) => (
             <g key={k}>

@@ -35,8 +35,8 @@
 }
 
 /* day -> dusk wash, driven by --wash (0..1) */
-.fxb-wash { --wash: 0.3; background: color-mix(in oklab, var(--copper) calc(var(--wash) * 24%), var(--paper)); }
-.fxb-orb { inset-inline-start: calc(6% + var(--wash) * 70%); top: calc(6% + (var(--wash) - 0.5) * (var(--wash) - 0.5) * 70%); background: radial-gradient(circle, var(--copper), transparent 68%); opacity: calc(0.35 + var(--wash) * 0.55); }
+.fxb-wash { --wash: 0.3; background: color-mix(in oklab, var(--brand-orange) calc(var(--wash) * 24%), var(--paper)); }
+.fxb-orb { inset-inline-start: calc(6% + var(--wash) * 70%); top: calc(6% + (var(--wash) - 0.5) * (var(--wash) - 0.5) * 70%); background: radial-gradient(circle, var(--brand-orange), transparent 68%); opacity: calc(0.35 + var(--wash) * 0.55); }
 
 /* receipt perforation (page background must be --paper) */
 .fxb-perf { height: 12px; background-color: var(--surface); background-image: radial-gradient(circle at 9px 0, var(--paper) 6px, transparent 6.6px); background-size: 18px 12px; background-repeat: repeat-x; }

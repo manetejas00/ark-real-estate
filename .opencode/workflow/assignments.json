@@ -15,6 +15,12 @@
       "agent": "design-token-architect / colour-contrast-specialist",
       "role": "read-only token and contrast audits",
       "status": "completed"
+    },
+    {
+      "task_id": "ARK-CSS-REVIEW-01",
+      "agent": "frontend-code-reviewer",
+      "role": "read-only independent review of Webpack/PostCSS fix",
+      "status": "completed"
     }
   ]
 }

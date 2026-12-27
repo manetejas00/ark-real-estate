@@ -16,3 +16,9 @@ Initialized 2026-12-24T17:46:55Z.
 - [x] Applied navy/orange across header, buttons, cards, borders, icons, hover/active/focus, footer, mobile nav, gradients, shadows and FX.
 - [x] Captured before/after screenshots (mobile 390 / tablet 768 / desktop 1440); 0 layout/typography geometry mismatches.
 - [x] typecheck, lint (0 errors), production build, axe subset, E2E (pre-existing failures unchanged) verified.
+
+## ARK CSS production incident (2026-12-27)
+- [x] In-app browser verified production CSS loads but `.flex`, `.grid` and `.bg-paper` do not resolve; live regression test fails.
+- [x] Added PostCSS Tailwind plugin for Webpack; local production browser computes correct utilities.
+- [x] Production build, typecheck, lint and 18 desktop/mobile style + smoke tests pass locally.
+- [x] Published commit `293c096` to Hostinger via GitHub auto-deployment after explicit user confirmation; live browser and 18 desktop/mobile style + smoke checks pass.
